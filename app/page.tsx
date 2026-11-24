@@ -10,18 +10,24 @@ import YusulgaHubLinks from '@/components/YusulgaHubLinks';
 
 const SITE_URL = 'https://jiujitsu.teamhyeok.com';
 
+// 제목에 거는 연도 — 11·12월에는 올해와 내년을 함께('2026·2027'). 연말엔 내년 일정 검색이 늘고 올해 남은 대회도 있다.
+// 빌드할 때(매일 CI) KST 날짜로 정하니 1월이 되면 저절로 그해 하나로 돌아간다. 유술가들 SeoText.yearLabel 과 같은 규칙.
+const KST_NOW = new Date(Date.now() + 9 * 60 * 60 * 1000);
+const THIS_YEAR = KST_NOW.getUTCFullYear();
+const YEARS = KST_NOW.getUTCMonth() >= 10 ? `${THIS_YEAR}·${THIS_YEAR + 1}` : `${THIS_YEAR}`;
+
 export const metadata: Metadata = {
-  title: '2026 주짓수 대회 일정 | 서울·부산·전국 | 신청 링크 포함',
+  title: `${YEARS} 주짓수 대회 일정 | 서울·부산·전국 | 신청 링크 포함`,
   description:
-    '주짓수 대회 일정 (2026) 한눈에 보기. 서울·부산 등 지역별 일정, 노기/기 종목, ADCC KOREA 일정, 접수 링크와 신청 방법까지 정리했습니다.',
-  keywords: ['주짓수 대회', '주짓수 대회 일정', '2026 주짓수', 'BJJ 대회', '서울 주짓수 대회', '부산 주짓수 대회', '노기 대회', 'ADCC KOREA', 'IBJJF Seoul', '주짓수 대회 신청'],
+    `주짓수 대회 일정 (${YEARS}) 한눈에 보기. 서울·부산 등 지역별 일정, 노기/기 종목, ADCC KOREA 일정, 접수 링크와 신청 방법까지 정리했습니다.`,
+  keywords: ['주짓수 대회', '주짓수 대회 일정', `${THIS_YEAR} 주짓수`, ...(KST_NOW.getUTCMonth() >= 10 ? [`${THIS_YEAR + 1} 주짓수`] : []), 'BJJ 대회', '서울 주짓수 대회', '부산 주짓수 대회', '노기 대회', 'ADCC KOREA', 'IBJJF Seoul', '주짓수 대회 신청'],
   alternates: { canonical: SITE_URL },
   openGraph: {
     type: 'website',
     locale: 'ko_KR',
     url: SITE_URL,
     siteName: 'BJJ 대회 캘린더',
-    title: '2026 주짓수 대회 일정 | 서울·부산·전국',
+    title: `${YEARS} 주짓수 대회 일정 | 서울·부산·전국`,
     description: '국내·국제 주짓수 대회 일정을 한곳에서. 접수 마감일·신청 링크·종목·체급 정보 포함.',
   },
   twitter: { card: 'summary_large_image' },
@@ -59,7 +65,7 @@ export default function Page() {
       {
         '@type': 'ItemList',
         '@id': `${SITE_URL}/#upcoming-events`,
-        name: '2026 다가오는 주짓수 대회',
+        name: `${YEARS} 다가오는 주짓수 대회`,
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
         numberOfItems: upcoming.length,
         itemListElement: upcoming.map((e, idx) => ({
@@ -153,7 +159,7 @@ export default function Page() {
         <span className="hero-orb orb2" />
         <span className="hero-orb orb3" />
         <div className="hero-title-row">
-          <h1 className="home-title hero-title">주짓수 대회 일정 (2026)</h1>
+          <h1 className="home-title hero-title">주짓수 대회 일정 ({YEARS})</h1>
           <p className="hero-economic-note">
             <strong>경제적 이해 고지</strong> · 이 페이지에는 제휴 링크가 포함될 수 있으며, 이에 따른 수수료를 제공받을 수 있습니다.
           </p>
@@ -230,7 +236,7 @@ export default function Page() {
       <section className="card" style={{ marginTop: 24 }}>
         <h2 style={{ marginBottom: 12 }}>주요 키워드로 빠르게 찾기</h2>
         <p style={{ marginBottom: 8 }}>
-          2026년에 예정된 <strong>주짓수 대회 일정 2026</strong>과 서울에서 열리는{' '}
+          {YEARS}년에 예정된 <strong>주짓수 대회 일정 {YEARS}</strong>과 서울에서 열리는{' '}
           <strong>서울 주짓수 대회</strong>, 도복 없이 진행되는 <strong>노기 대회 일정</strong>을
           최신 정보로 정리하고 있습니다.
         </p>
