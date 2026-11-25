@@ -28,7 +28,7 @@ export default function ClosingEventsPage() {
           {closingEvents.map(event => (
             <div key={event.slug} className="card">
               <h3 style={{ margin: '8px 0' }}>
-                <a href={`https://yusulga.com/t/${event.slug}`}>{event.title}</a>
+                <a href={event.yusulgaHref}>{event.title}</a>
               </h3>
               <div className="small">
                 {new Date(event.date).toLocaleDateString('ko-KR')}

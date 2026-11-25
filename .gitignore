@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 배포 때 yusulga.com/t/paths.json 에서 받는 목록
+/data/yusulga-paths.json

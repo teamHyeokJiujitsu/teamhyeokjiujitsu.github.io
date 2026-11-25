@@ -32,7 +32,31 @@ export type EventMeta = BaseMeta & {
   regDeadline?: string;
   /** 여러 날 열리는 대회의 마지막 날(YYYY-MM-DD). 하루짜리면 없음. */
   endDate?: string;
+  /** 유술가들 대회 상세 주소 — 빌드 때 받은 목록에 있으면 최종 주소, 없으면 /t/{slug}(유술가들이 301 로 넘긴다). */
+  yusulgaHref: string;
 };
+
+/**
+ * 유술가들 '짧은 주소 → 최종 주소' 목록(data/yusulga-paths.json) — 배포 워크플로가 빌드 직전에 yusulga.com/t/paths.json 을 받아 둔다.
+ * 최종 주소로 바로 링크하면 구글 크롤링이 301 에 헛돌지 않는다. 파일이 없거나 깨졌으면 빈 목록(→ 예전처럼 /t/).
+ */
+let yusulgaPathsCache: Record<string, string> | null = null;
+function yusulgaPaths(): Record<string, string> {
+  if (yusulgaPathsCache) return yusulgaPathsCache;
+  try {
+    const raw = fs.readFileSync(path.join(ROOT, 'data', 'yusulga-paths.json'), 'utf-8');
+    const parsed = JSON.parse(raw);
+    yusulgaPathsCache = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    yusulgaPathsCache = {};
+  }
+  return yusulgaPathsCache!;
+}
+
+export function yusulgaHref(slug: string): string {
+  const p = yusulgaPaths()[slug];
+  return typeof p === 'string' && p.startsWith('/tournaments/') ? `https://yusulga.com${p}` : `https://yusulga.com/t/${slug}`;
+}
 
 function readDir(dir: string) {
   if (!fs.existsSync(dir)) return [];
@@ -85,6 +109,7 @@ export function getAllEventsMeta(): EventMeta[] {
       sourceUrl: String(data.sourceUrl || ''),
       regDeadline: data.regDeadline ? String(data.regDeadline) : undefined,
       endDate: data.endDate ? String(data.endDate) : undefined,
+      yusulgaHref: yusulgaHref(slug),
     } as EventMeta;
   });
   return items.sort((a, b) => {

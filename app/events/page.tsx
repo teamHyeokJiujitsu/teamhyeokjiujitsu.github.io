@@ -11,7 +11,7 @@ export default function EventsListPage() {
         {items.map(e => (
           <div key={e.slug} className="card">
             <h3 style={{ margin: '8px 0' }}>
-              <a href={`https://yusulga.com/t/${e.slug}`}>{e.title}</a>
+              <a href={e.yusulgaHref}>{e.title}</a>
             </h3>
             <div className="small">
               {new Date(e.date).toLocaleDateString('ko-KR')} · {e.city} {e.venue ? `· ${e.venue}` : ''}

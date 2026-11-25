@@ -27,6 +27,14 @@ jobs:
           else
             npm install
           fi
+      # 유술가들 '짧은 주소 → 최종 주소' 목록 — 카드가 /t/ 대신 최종 상세로 바로 링크하게(구글 크롤링이 301 에 헛돌지 않게).
+      # 못 받아도 빌드는 그대로 — 빈 목록이면 예전처럼 /t/ 로 링크한다.
+      - name: Fetch yusulga paths
+        run: |
+          mkdir -p data
+          curl -fsS --max-time 30 -A "teamhyeok-gateway-build" https://yusulga.com/t/paths.json -o data/yusulga-paths.json \
+            || echo '{}' > data/yusulga-paths.json
+          python3 -c "import json;d=json.load(open('data/yusulga-paths.json'));print('yusulga paths:',len(d))"
       - name: Build
         env:
           NEXT_PUBLIC_GA_MEASUREMENT_ID: G-J7GYLYSMN6

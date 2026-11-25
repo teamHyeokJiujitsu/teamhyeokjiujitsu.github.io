@@ -604,18 +604,18 @@ export default function EventsList({
               style={{ animationDelay: `${idx * 0.1}s`, cursor: 'pointer' }}
               onClick={(ev) => {
                 if ((ev.target as HTMLElement).closest('a,button')) return;
-                window.location.href = `https://yusulga.com/t/${e.slug}`;
+                window.location.href = e.yusulgaHref;
               }}
               role="link"
               tabIndex={0}
               onKeyDown={(ev) => {
-                if (ev.key === 'Enter') window.location.href = `https://yusulga.com/t/${e.slug}`;
+                if (ev.key === 'Enter') window.location.href = e.yusulgaHref;
               }}
             >
               <header className="card-top">
                 <div className="card-main">
                   <h3 className="card-title" style={{ marginBottom: 6 }}>
-                    <a href={`https://yusulga.com/t/${e.slug}`}>{e.title}</a>
+                    <a href={e.yusulgaHref}>{e.title}</a>
                     <FavoriteButton
                       active={isFavorite(e.slug)}
                       onToggle={() => toggleFavorite(e.slug)}

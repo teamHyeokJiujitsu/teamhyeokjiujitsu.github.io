@@ -9,7 +9,6 @@ export function generateStaticParams() {
   return getAllEventsMeta().map(e => ({ slug: e.slug }));
 }
 
-const yusulgaUrl = (slug: string) => `https://yusulga.com/t/${slug}`;
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,7 +30,7 @@ export default async function EventDetailPage({ params }: Props) {
   const meta = getAllEventsMeta().find(e => e.slug === slug);
   if (!meta) notFound();
 
-  const target = yusulgaUrl(slug);
+  const target = meta.yusulgaHref;
 
   return (
     <>
