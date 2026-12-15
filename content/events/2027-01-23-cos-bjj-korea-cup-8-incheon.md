@@ -8,6 +8,7 @@ tags: ["gi"]
 registrationUrl: "https://www.flowcomp.co.kr/championship/127"
 sourceUrl: "https://www.flowcomp.co.kr/championship/127"
 regDeadline: "2027-01-18"
+earlyBird: ["2026-12-27:50000:60000"]
 excerpt: "COS 코리아컵 여덟 번째 대회예요. 얼리버드는 12월 27일까지이고, 일반 접수는 1월 18일까지예요."
 ---
 

@@ -8,6 +8,7 @@ tags: ["gi","nogi"]
 registrationUrl: "https://www.street-jiujitsu.com/%EB%B3%B5%EC%A0%9C-%EC%8A%A4%ED%8A%B8%EB%A6%BF-197-%EC%B2%9C%EC%95%88-%EC%98%A4%ED%94%88"
 sourceUrl: "https://www.street-jiujitsu.com/%EB%B3%B5%EC%A0%9C-%EC%8A%A4%ED%8A%B8%EB%A6%BF-197-%EC%B2%9C%EC%95%88-%EC%98%A4%ED%94%88"
 regDeadline: "2027-01-22"
+earlyBird: ["2026-12-25:50000:60000"]
 excerpt: "도복·노기 동시 진행. 얼리버드는 12월 25일(금)까지예요."
 ---
 

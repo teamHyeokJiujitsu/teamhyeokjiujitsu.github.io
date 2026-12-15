@@ -8,6 +8,7 @@ tags: ["gi","nogi","kids","masters"]
 registrationUrl: "https://www.flowcomp.co.kr/championship/132"
 sourceUrl: "https://www.flowcomp.co.kr/championship/132"
 regDeadline: "2027-01-23"
+earlyBird: ["2027-01-09:50000:60000"]
 excerpt: "ACE CUP 시즌 세 번째 대회예요. 노기는 성인부만 열려요."
 ---
 

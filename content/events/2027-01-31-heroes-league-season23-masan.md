@@ -8,6 +8,7 @@ tags: ["gi","nogi","kids","masters","heroes"]
 registrationUrl: "https://www.heroesofsports.kr/events/application/331"
 sourceUrl: "https://www.heroesofsports.kr/events/application/331"
 regDeadline: "2027-01-22"
+earlyBird: ["2026-12-20:45000:50000", "2027-01-03:50000:55000"]
 excerpt: "히어로즈 오브 주짓수 리그 마산 대회예요. 노기는 어덜트만 나갈 수 있고, 대회 수익금 일부는 기부돼요."
 ---
 

@@ -77,6 +77,8 @@ try {
         startDate,
         endDate: toISODate(data.endDate), // 단일 일정이면 생략됨
         registrationDeadline: toISODate(data.regDeadline),
+        // 얼리버드 — ["마감일:그때까지 참가비:지난 뒤 참가비", …] (기본 1부문, 일반부). 여러 차수면 이른 것부터.
+        earlyBird: Array.isArray(data.earlyBird) && data.earlyBird.length ? data.earlyBird.map(String) : null,
         registrationUrl: data.registrationUrl ? String(data.registrationUrl) : null,
         venueName: data.venue ? String(data.venue) : null,
         address: data.address ? String(data.address) : null, // 대부분 미보유

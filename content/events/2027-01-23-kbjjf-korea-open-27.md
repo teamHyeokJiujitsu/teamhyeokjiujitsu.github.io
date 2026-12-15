@@ -8,6 +8,7 @@ tags: ["gi","nogi","kids","masters","kbjjf"]
 registrationUrl: "https://www.flowcomp.co.kr/championship/140"
 sourceUrl: "https://www.flowcomp.co.kr/championship/140"
 regDeadline: "2027-01-16"
+earlyBird: ["2027-01-02:50000:60000"]
 excerpt: "기와 노기, 체급과 오픈클래스 가운데 최대 4부문까지 나갈 수 있어요. 유치부부터 마스터4까지 열려요."
 ---
 

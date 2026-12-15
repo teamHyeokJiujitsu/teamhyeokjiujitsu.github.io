@@ -8,6 +8,7 @@ tags: ["gi","kids","masters"]
 registrationUrl: "https://www.flowcomp.co.kr/championship/124"
 sourceUrl: "https://www.flowcomp.co.kr/championship/124"
 regDeadline: "2027-02-16"
+earlyBird: ["2027-01-15:50000:60000"]
 excerpt: "부산 연제구 주짓수회장기를 겸한 기(GI) 대회예요. 초·중·고·성인·마스터 부문이 있어요."
 ---
 
