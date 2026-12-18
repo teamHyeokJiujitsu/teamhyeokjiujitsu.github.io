@@ -9,7 +9,7 @@ tags: ["gi","nogi","ibjjf","international"]
 registrationUrl: "https://app.ibjjfdb.com/athletes/championships/registrations/new/combo?championshipId=3544&registrationId=false"
 sourceUrl: "https://ibjjf.com/events/seoul-international-open-ibjjf-jiu-jitsu-championship-2027"
 regDeadline: "2027-03-19"
-excerpt: "IBJJF 서울 오픈이 2027년 3월에 다시 열려요. 이름은 서울 오픈이지만 경기장은 수원 아주대학교 체육관이에요. 기와 노기 대회가 같은 기간에 열려요."
+excerpt: "IBJJF 서울 오픈이 2027년 3월에 다시 열려요. 이름은 서울 오픈이지만 경기장은 수원 아주대학교 체육관이에요. 기와 노기 대회가 같은 기간에 열려요. 참가비는 한 대회 기준 1월 1일까지 114달러, 2월 26일까지 121달러, 그 뒤 127달러예요. 기와 노기를 함께 신청하면 194달러부터예요. IBJJF 회원 등록과 체육관 등록은 3월 4일까지 마치는 걸 권해요."
 ---
 
 - 대회 기간: 2027-03-27 ~ 2027-03-28 (토~일)
