@@ -1,5 +1,5 @@
 ---
-title: "Seoul International Open IBJJF Jiu-Jitsu Championship 2027 (Gi & No-Gi)"
+title: "IBJJF 서울 오픈 2027 (Seoul International Open)"
 date: "2027-03-27"
 endDate: "2027-03-28"
 city: "수원"
